@@ -131,7 +131,31 @@ const Resume = () => {
                     <div className="education-top-box df jcsb aic pb48 brd-b2">
                       <div className="education-detail">
                         <h2 className="education-heading lh24 mb16 fs24 fw5">
-                          Software Developer
+                          Software Engineer
+                        </h2>
+                        <p className="eductaion-subheading lh18 fs14">
+                          ENS Enterprises (02/2025 - Present)
+                        </p>
+                      </div>
+                      <Link
+                        to="https://www.ens.enterprises/"
+                        target="_blank"
+                        className="education-persent fs14 bg3 br8 p12 fc3 fw5 bs1"
+                      >
+                        Work
+                      </Link>
+                    </div>
+                    <p className="education-box-details lh30 fw4 fs18 pt32">
+                      Work as Software Engineer (Reactjs Nextjs, JavaScript,
+                      TypeScript, Git, HTML, CSS and Shopify App) and good
+                      expertise in UI and Frontend Development
+                    </p>
+                  </div>
+                  <div className="education-card bef aft pr zi1 fc1 plr40 ptb48 mt48 bg-bs-01 br12">
+                    <div className="education-top-box df jcsb aic pb48 brd-b2">
+                      <div className="education-detail">
+                        <h2 className="education-heading lh24 mb16 fs24 fw5">
+                          Software Engineer
                         </h2>
                         <p className="eductaion-subheading lh18 fs14">
                           AAJUX Design Studio (05/2023 - 12/2024 )
@@ -145,32 +169,9 @@ const Resume = () => {
                       </Link>
                     </div>
                     <p className="education-box-details lh30 fw4 fs18 pt32">
-                      Experienced in frontend development with React, Next.js,
+                      Experienced in Frontend Development with React, Next.js,
                       HTML, CSS, and JavaScript. Passionate about UI design and
                       creating innovative solutions.
-                    </p>
-                  </div>
-                  <div className="education-card bef aft pr zi1 fc1 plr40 ptb48 mt48 bg-bs-01 br12">
-                    <div className="education-top-box df jcsb aic pb48 brd-b2">
-                      <div className="education-detail">
-                        <h2 className="education-heading lh24 mb16 fs24 fw5">
-                          Junior Developer
-                        </h2>
-                        <p className="eductaion-subheading lh18 fs14">
-                          Markecsy (03/23 - 04/23)
-                        </p>
-                      </div>
-                      <Link
-                        to="https://github.com/Shiv1516"
-                        className="education-persent fs14 bg3 br8 p12 fc3 fw5 bs1"
-                      >
-                        Work
-                      </Link>
-                    </div>
-                    <p className="education-box-details lh30 fw4 fs18 pt32">
-                      Junior Developer skilled in HTML, CSS, JavaScript, and
-                      cloud technologies. Passionate about frontend development,
-                      problem-solving, and scalable solutions.
                     </p>
                   </div>
                   <div className="education-card bef aft pr zi1 fc1 plr40 ptb48 mt48 bg-bs-01 br12">
@@ -396,6 +397,30 @@ const Resume = () => {
                     <div className="education-top-box df jcsb aic pb48 brd-b2">
                       <div className="education-detail">
                         <h2 className="education-heading lh24 mb16 fs24 fw5">
+                          Software Engineer
+                        </h2>
+                        <p className="eductaion-subheading lh18 fs14">
+                          ENS Enterprises (02/2025 - Present)
+                        </p>
+                      </div>
+                      <Link
+                        to="https://www.ens.enterprises/"
+                        target="_blank"
+                        className="education-persent fs14 bg3 br8 p12 fc3 fw5 bs1"
+                      >
+                        Work
+                      </Link>
+                    </div>
+                    <p className="education-box-details lh30 fw4 fs18 pt32">
+                      Work as Software Engineer (Reactjs Nextjs, JavaScript,
+                      TypeScript, Git, HTML, CSS and Shopify App) and good
+                      expertise in UI and Frontend Development
+                    </p>
+                  </div>
+                  <div className="education-card bef aft pr zi1 fc1 plr40 ptb48 mt48 bg-bs-01 br12">
+                    <div className="education-top-box df jcsb aic pb48 brd-b2">
+                      <div className="education-detail">
+                        <h2 className="education-heading lh24 mb16 fs24 fw5">
                           Software Developer
                         </h2>
                         <p className="eductaion-subheading lh18 fs14">
@@ -413,29 +438,6 @@ const Resume = () => {
                       Experienced in frontend development with React, Next.js,
                       HTML, CSS, and JavaScript. Passionate about UI design and
                       creating innovative solutions.
-                    </p>
-                  </div>
-                  <div className="education-card bef aft pr zi1 fc1 plr40 ptb48 mt48 bg-bs-01 br12">
-                    <div className="education-top-box df jcsb aic pb48 brd-b2">
-                      <div className="education-detail">
-                        <h2 className="education-heading lh24 mb16 fs24 fw5">
-                          Junior Developer
-                        </h2>
-                        <p className="eductaion-subheading lh18 fs14">
-                          Markecsy (03/23 - 04/23)
-                        </p>
-                      </div>
-                      <Link
-                        to="https://github.com/Shiv1516"
-                        className="education-persent fs14 bg3 br8 p12 fc3 fw5 bs1"
-                      >
-                        Work
-                      </Link>
-                    </div>
-                    <p className="education-box-details lh30 fw4 fs18 pt32">
-                      Junior Developer skilled in HTML, CSS, JavaScript, and
-                      cloud technologies. Passionate about frontend development,
-                      problem-solving, and scalable solutions.
                     </p>
                   </div>
                   <div className="education-card bef aft pr zi1 fc1 plr40 ptb48 mt48 bg-bs-01 br12">
@@ -553,6 +555,30 @@ const Resume = () => {
                     <div className="education-top-box df jcsb aic pb48 brd-b2">
                       <div className="education-detail">
                         <h2 className="education-heading lh24 mb16 fs24 fw5">
+                          Software Engineer
+                        </h2>
+                        <p className="eductaion-subheading lh18 fs14">
+                          ENS Enterprises (02/2025 - Present)
+                        </p>
+                      </div>
+                      <Link
+                        to="https://www.ens.enterprises/"
+                        target="_blank"
+                        className="education-persent fs14 bg3 br8 p12 fc3 fw5 bs1"
+                      >
+                        Work
+                      </Link>
+                    </div>
+                    <p className="education-box-details lh30 fw4 fs18 pt32">
+                      Work as Software Engineer (Reactjs Nextjs, JavaScript,
+                      TypeScript, Git, HTML, CSS and Shopify App) and good
+                      expertise in UI and Frontend Development
+                    </p>
+                  </div>
+                  <div className="education-card bef aft pr zi1 fc1 plr40 ptb48 mt48 bg-bs-01 br12">
+                    <div className="education-top-box df jcsb aic pb48 brd-b2">
+                      <div className="education-detail">
+                        <h2 className="education-heading lh24 mb16 fs24 fw5">
                           Software Developer
                         </h2>
                         <p className="eductaion-subheading lh18 fs14">
@@ -570,29 +596,6 @@ const Resume = () => {
                       Experienced in frontend development with React, Next.js,
                       HTML, CSS, and JavaScript. Passionate about UI design and
                       creating innovative solutions.
-                    </p>
-                  </div>
-                  <div className="education-card bef aft pr zi1 fc1 plr40 ptb48 mt48 bg-bs-01 br12">
-                    <div className="education-top-box df jcsb aic pb48 brd-b2">
-                      <div className="education-detail">
-                        <h2 className="education-heading lh24 mb16 fs24 fw5">
-                          Junior Developer
-                        </h2>
-                        <p className="eductaion-subheading lh18 fs14">
-                          Markecsy (03/23 - 04/23)
-                        </p>
-                      </div>
-                      <Link
-                        to="https://github.com/Shiv1516"
-                        className="education-persent fs14 bg3 br8 p12 fc3 fw5 bs1"
-                      >
-                        Work
-                      </Link>
-                    </div>
-                    <p className="education-box-details lh30 fw4 fs18 pt32">
-                      Junior Developer skilled in HTML, CSS, JavaScript, and
-                      cloud technologies. Passionate about frontend development,
-                      problem-solving, and scalable solutions.
                     </p>
                   </div>
                   <div className="education-card bef aft pr zi1 fc1 plr40 ptb48 mt48 bg-bs-01 br12">

@@ -64,8 +64,7 @@ function About() {
             and interactivity that enhance every interaction.
           </p>
           <Link
-            to="https://drive.google.com/file/d/1v2mgaflz28U8gQZnT6FZuWCb-_iUT1aH/view?usp=sharing
-"
+            to="https://drive.google.com/file/d/1adGfw5Jayg-q3ePk96PztGv-BbvCWnuy/view?usp=sharing"
             target="_blank"
             className="resume-btn fs14 bg-bs-01 p12 br24 fc-h1 fw5 mb16"
           >

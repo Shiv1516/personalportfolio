@@ -11,7 +11,7 @@
     "react-scripts": "^5.0.1",
     "web-vitals": "^4.2.4",
     "webpack-dev-middleware": "^5.3.4",
-    "webpack-dev-server": "^4.15.2",
+    "webpack-dev-server": "^5.2.2",
     "webpack-manifest-plugin": "^4.1.1",
     "webpack-sources": "^3.2.3",
     "websocket-driver": "^0.7.4",

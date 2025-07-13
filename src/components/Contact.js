@@ -31,6 +31,7 @@ const Contact = () => {
       .then(
         (response) => {
           console.log("Email sent successfully!", response);
+          alert("Response send successfully");
         },
         (error) => {
           console.error("Error sending email:", error);
@@ -140,6 +141,7 @@ const Contact = () => {
                   type="text"
                   id="name-field"
                   placeholder=""
+                  required
                   name="name-field"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
