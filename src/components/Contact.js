@@ -1,234 +1,163 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import emailjs from "emailjs-com";
-import { Link } from "react-router-dom";
-import { FaLinkedinIn } from "react-icons/fa6";
-import { FaGithub } from "react-icons/fa";
-import { FaInstagram } from "react-icons/fa";
-import { FaXTwitter } from "react-icons/fa6";
 import { FaArrowRight } from "react-icons/fa6";
+import { profile, emailjsConfig } from "../data";
+import { socialIcons } from "./Icons";
+import Reveal from "./Reveal";
+import SectionHeading from "./SectionHeading";
 
-const Contact = () => {
-  const handlemail = () => {
-    window.open("mailto:shivnilaysrivastav@gmail.com", "_blank");
-  };
+const emptyForm = { name: "", phone: "", email: "", subject: "", message: "" };
 
-  const [name, setName] = useState("");
-  const [number, setNumber] = useState("");
-  const [email, setEmail] = useState("");
-  const [subject, setSubject] = useState("");
-  const [text, setText] = useState("");
+function Contact() {
+  const formRef = useRef(null);
+  const [form, setForm] = useState(emptyForm);
+  const [status, setStatus] = useState("idle"); // idle | sending | success | error
+
+  const update = (field) => (e) => setForm((f) => ({ ...f, [field]: e.target.value }));
 
   const handleSubmit = (e) => {
     e.preventDefault();
-
+    if (status === "sending") return;
+    setStatus("sending");
     emailjs
-      .sendForm(
-        "service_d0iq9tk",
-        "template_r6vnu2g",
-        e.target,
-        "jDmRih3wWZgZvSHVu"
-      )
+      .sendForm(emailjsConfig.serviceId, emailjsConfig.templateId, formRef.current, emailjsConfig.publicKey)
       .then(
-        (response) => {
-          console.log("Email sent successfully!", response);
-          alert("Response send successfully");
+        () => {
+          setStatus("success");
+          setForm(emptyForm);
         },
-        (error) => {
-          console.error("Error sending email:", error);
-        }
+        () => setStatus("error")
       );
-
-    setName("");
-    setNumber("");
-    setEmail("");
-    setSubject("");
-    setText("");
   };
 
   return (
-    <div className="contact-section ptb80 tac wrapper brd-b1" id="contact-id">
-      <h4 className="section-subheading lh20 fs14 mb20 fc3 fw5 ls2 ttu">
-        Contact
-      </h4>
-      <h2 className="section-heading fw7 fs60 mb32 fc2">Contact With Me</h2>
-      <div className="contact-card-box df fww ptb32 tal aisc">
-        <div className="contact-content flx40">
-          <div className="contact-card mlr16 br12 p32 bg-bs-01">
-            <div className="contact-card-img mb24 ofh df br12">
-              <img
-                src="/images/contact.png"
-                alt="portfolio"
-                className="cont-img w100 transit2"
-              />
+    <section id="contact" className="section">
+      <div className="container">
+        <SectionHeading
+          eyebrow="Contact"
+          title="Let’s Work Together"
+          text="Open to full-time Software Engineer and Full-Stack Developer roles. Send a message and I’ll get back to you soon."
+        />
+
+        <div className="contact-grid">
+          <Reveal className="card contact-card" variant="left">
+            <div className="contact-img-wrap">
+              <img src="/images/contact.png" alt="" className="contact-img" loading="lazy" />
             </div>
-            <h2 className="contact-card-heading fs28 fw7 mb12">
-              Shivnilay Srivastav
-            </h2>
-            <h4 className="contact-card-deg mb24 fw3 ml8">
-              Software Developer
-            </h4>
-            <p className="contact-card-des lh30 mb24 fs18 fw4">
-              I am available for freelance work. Connect with me via and call in
-              to my account.
-            </p>
-            <ul className="contact-list fs18 fw4 mb40">
-              <li className="contact-item df mb12">
-                Phone:
-                <Link
-                  to="tel:+917052211516"
-                  className="contact-item-hov transit2 aft pr fc-h1 ml12"
-                >
-                  +91 7052211516
-                </Link>
+            <h3 className="card-title">{profile.name}</h3>
+            <p className="job-company">{profile.title}</p>
+            <ul className="contact-list">
+              <li>
+                <span>Phone</span>
+                <a href={profile.phoneHref}>{profile.phone}</a>
               </li>
-              <li className="contact-item df mb12">
-                Email:
-                <Link
-                  onClick={handlemail}
-                  className="contact-item-hov transit2 aft pr fc-h1 ml12"
-                >
-                  shivnilaysrivastav@gmail.com
-                </Link>
+              <li>
+                <span>Email</span>
+                <a href={`mailto:${profile.email}`}>{profile.email}</a>
+              </li>
+              <li>
+                <span>Location</span>
+                <p>{profile.location}</p>
               </li>
             </ul>
-            <h3 className="contact-social-card mb24 ttu fs15">Find Width me</h3>
-            <div className="cont-socil-link df fww ptb8">
-              <Link
-                to="https://www.linkedin.com/in/shivnilay1516/"
-                target="_blank"
-                className="social-icon fc2 p16 transit2 br8 bg-bs-01 mlr12"
-              >
-                <FaLinkedinIn className="social-icons fs24" />
-              </Link>
-              <Link
-                to="https://github.com/Shiv1516"
-                target="_blank"
-                className="social-icon fc2 p16 transit2 br8 bg-bs-01 mlr12"
-              >
-                <FaGithub className="social-icons fs24" />
-              </Link>
-              <Link
-                to="https://www.instagram.com/_shivnilay_srivastav_/"
-                target="_blank"
-                className="social-icon fc2 p16 transit2 br8 bg-bs-01 mlr12"
-              >
-                <FaInstagram className="social-icons fs24" />
-              </Link>
-              <Link
-                to="https://x.com/shivnilay"
-                target="_blank"
-                className="social-icon fc2 p16 transit2 br8 bg-bs-01 mlr12"
-              >
-                <FaXTwitter className="social-icons fs24" />
-              </Link>
-            </div>
-          </div>
-        </div>
-        <div className="contact-form flx1">
-          <form
-            className="contact-form-card mlr16 br12 p32 bg-bs-01"
-            onSubmit={handleSubmit}
-          >
-            <div className="name-form-box df aic fww jcsb mb24">
-              <div className="nam-input flx48 df fdc">
-                <label
-                  htmlFor="name-field"
-                  className="form-name ttu fw4 ls1 fs12 mb16"
-                >
-                  Your Name
-                </label>
+            <p className="eyebrow">Find me on</p>
+            <ul className="social-list">
+              {profile.socials.map(({ label, url, icon }) => {
+                const Icon = socialIcons[icon];
+                return (
+                  <li key={label}>
+                    <a href={url} target="_blank" rel="noopener noreferrer" className="social-btn" aria-label={label}>
+                      <Icon aria-hidden="true" />
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </Reveal>
+
+          <Reveal variant="right" className="contact-form-wrap">
+            <form ref={formRef} className="card contact-form" onSubmit={handleSubmit}>
+              <div className="form-row">
+                <div className="field">
+                  <label htmlFor="name-field">Your name</label>
+                  <input
+                    id="name-field"
+                    name="name-field"
+                    type="text"
+                    autoComplete="name"
+                    required
+                    value={form.name}
+                    onChange={update("name")}
+                  />
+                </div>
+                <div className="field">
+                  <label htmlFor="number-field">Phone number</label>
+                  <input
+                    id="number-field"
+                    name="number_field"
+                    type="tel"
+                    autoComplete="tel"
+                    inputMode="tel"
+                    pattern="[+0-9 ()-]{7,20}"
+                    title="Enter a valid phone number"
+                    required
+                    value={form.phone}
+                    onChange={update("phone")}
+                  />
+                </div>
+              </div>
+              <div className="field">
+                <label htmlFor="email-field">Email</label>
                 <input
+                  id="email-field"
+                  name="email_field"
+                  type="email"
+                  autoComplete="email"
+                  required
+                  value={form.email}
+                  onChange={update("email")}
+                />
+              </div>
+              <div className="field">
+                <label htmlFor="subject-field">Subject</label>
+                <input
+                  id="subject-field"
+                  name="subject_field"
                   type="text"
-                  id="name-field"
-                  placeholder=""
                   required
-                  name="name-field"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  className="form-name-text h48 plr12 bg4 brd2 br4 mb8"
+                  value={form.subject}
+                  onChange={update("subject")}
                 />
               </div>
-              <div className="nam-input flx48 df fdc">
-                <label
-                  htmlFor="number-field"
-                  className="form-number ttu fw4 ls1 fs12 mb16"
-                >
-                  Phone Number
-                </label>
-                <input
-                  type="number"
-                  placeholder=""
-                  id="number-field"
-                  name="number_field"
+              <div className="field">
+                <label htmlFor="message-field">Your message</label>
+                <textarea
+                  id="message-field"
+                  name="message"
+                  rows="7"
                   required
-                  value={number}
-                  onChange={(e) => setNumber(e.target.value)}
-                  className="form-number-text h48 plr12 bg4 brd2 br4 mb8"
+                  value={form.message}
+                  onChange={update("message")}
                 />
               </div>
-            </div>
-            <div className="email-input df fdc mb24">
-              <label
-                htmlFor="email-field"
-                className="form-email ttu fw4 ls1 fs12 mb16"
-              >
-                Email
-              </label>
-              <input
-                type="email"
-                placeholder=""
-                id="email-field"
-                name="email_field"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="form-email-text h48 plr12 bg4 brd2 br4 mb8"
-              />
-            </div>
-            <div className="subject-input df fdc mb24">
-              <label
-                htmlFor="subject-field"
-                className="form-subject ttu fw4 ls1 fs12 mb16"
-              >
-                Subject
-              </label>
-              <input
-                type="text"
-                placeholder=""
-                id="subject-field"
-                name="subject_field"
-                required
-                value={subject}
-                onChange={(e) => setSubject(e.target.value)}
-                className="form-subject-text h48 plr12 bg4 brd2 br4 mb8"
-              />
-            </div>
-            <div className="text-input df fdc mb32">
-              <label
-                htmlFor="message-field"
-                className="form-text ttu fw4 ls1 fs12 mb16"
-              >
-                Your Message
-              </label>
-              <textarea
-                name="message"
-                id="message-field"
-                value={text}
-                onChange={(e) => setText(e.target.value)}
-                className="form-subject-text pt12 plr12 bg4 brd2 br4 mb8 rn"
-                rows="11"
-              ></textarea>
-            </div>
-            <button
-              type="submit"
-              className="submit-btn fc3 fw5 fc-h2 fs15 transit2 df bg-bs-01 h48 aic jcc br4 df w100"
-            >
-              Send Message <FaArrowRight className="ml8" />
-            </button>
-          </form>
+              <button type="submit" className="btn btn-primary btn-block" disabled={status === "sending"}>
+                {status === "sending" ? "Sending…" : "Send message"} <FaArrowRight aria-hidden="true" />
+              </button>
+              <p className={`form-status form-status--${status}`} role="status" aria-live="polite">
+                {status === "success" && "Thanks! Your message has been sent — I’ll reply soon."}
+                {status === "error" && (
+                  <>
+                    Something went wrong. Please try again or email me at{" "}
+                    <a href={`mailto:${profile.email}`}>{profile.email}</a>.
+                  </>
+                )}
+              </p>
+            </form>
+          </Reveal>
         </div>
       </div>
-    </div>
+    </section>
   );
-};
+}
+
 export default Contact;
